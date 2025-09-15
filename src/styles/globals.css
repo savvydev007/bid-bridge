@@ -1,0 +1,185 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+
+    --radius: 0.5rem;
+
+    --brand-blue: 218 100% 34%;
+    --brand-light-blue: 213 100% 50%;
+    --brand-gold: 45 100% 47%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+
+    --brand-blue: 218 100% 34%;
+    --brand-light-blue: 213 100% 50%;
+    --brand-gold: 45 100% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
+}
+
+/* Custom spacing to avoid header overlap */
+.main-content {
+  padding-top: 200px; /* Increased from 180px to 200px for better spacing with taller header */
+}
+
+/* For pages that need extra spacing, especially those with large titles or intro text */
+.main-content-large-header {
+  padding-top: 220px; /* Increased from 200px to 220px for better spacing */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .main-content {
+    padding-top: 180px; /* Increased from 160px to 180px for mobile */
+  }
+  
+  .main-content-large-header {
+    padding-top: 200px; /* Increased from 180px to 200px for mobile */
+  }
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.5s ease forwards;
+}
+
+/* Customize focus styles */
+:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+/* Custom styles for application */
+.text-brand-blue {
+  color: hsl(var(--brand-blue));
+}
+
+.bg-brand-blue {
+  background-color: hsl(var(--brand-blue));
+}
+
+.text-brand-light-blue {
+  color: hsl(var(--brand-light-blue));
+}
+
+.bg-brand-light-blue {
+  background-color: hsl(var(--brand-light-blue));
+}
+
+.text-brand-gold {
+  color: hsl(var(--brand-gold));
+}
+
+.bg-brand-gold {
+  background-color: hsl(var(--brand-gold));
+}
+
+/* Ensure smooth transitions for theme changes */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* We want to remove the error alert as that's now handled inline */
+.error-alert {
+  display: none;
+}
+
+/* Global text alignment fixes for wizard inputs */
+textarea, input[type="text"], input[type="email"], input[type="password"], 
+input[type="number"], input[type="tel"], input[type="url"] {
+  text-align: left !important;
+}
+
+/* Ensure all form inputs start with left alignment */
+.prose, .prose * {
+  text-align: left !important;
+}
+
+/* Override any inherited right alignment in wizard components */
+[data-wizard-input], [data-wizard-input] *, 
+.wizard-input, .wizard-input *,
+.response-wizard input, .response-wizard textarea,
+.response-wizard .ProseMirror, .response-wizard .ProseMirror * {
+  text-align: left !important;
+}

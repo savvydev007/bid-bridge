@@ -1,0 +1,2 @@
+
+export { parseDocumentContent } from './parseDocumentContent';

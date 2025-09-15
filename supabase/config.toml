@@ -1,0 +1,8 @@
+
+project_id = "ffwvggcdyxdrsbbpojzq"
+
+[functions.smart-match-pdf-parser]
+verify_jwt = false
+
+[functions.analyze-smart-match]
+verify_jwt = false

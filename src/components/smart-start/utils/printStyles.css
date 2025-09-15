@@ -1,0 +1,93 @@
+
+/* Print styles for SmartStart assessment */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  .smart-start-results,
+  .smart-start-results * {
+    visibility: visible;
+    text-align: left;
+  }
+  
+  .smart-start-results {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 1cm;
+  }
+  
+  /* Hide elements we don't want to print */
+  .smart-start-results button,
+  .smart-start-results [role="button"],
+  .smart-start-results .print-hide {
+    display: none !important;
+  }
+  
+  /* Ensure proper page breaks */
+  .smart-start-results h2, 
+  .smart-start-results h3 {
+    page-break-after: avoid;
+  }
+  
+  .smart-start-results div {
+    page-break-inside: avoid;
+  }
+  
+  /* Improve print styling */
+  .smart-start-results {
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #000;
+  }
+  
+  .smart-start-results h2 {
+    font-size: 18pt;
+    margin-top: 20px;
+  }
+  
+  .smart-start-results h3 {
+    font-size: 14pt;
+  }
+  
+  /* Force page breaks at appropriate locations */
+  .smart-start-results .topic-breakdown {
+    page-break-before: always;
+  }
+  
+  /* Each topic should ideally start on a new page after the first few */
+  .smart-start-results .topic-item:nth-child(n+3) {
+    page-break-before: always;
+  }
+  
+  /* Make sure why-this-matters text is fully visible */
+  .smart-start-results .why-this-matters {
+    page-break-inside: avoid;
+  }
+  
+  /* Set specific margins */
+  @page {
+    margin: 2cm;
+  }
+  
+  /* Make text larger for better readability */
+  .smart-start-results p,
+  .smart-start-results li,
+  .smart-start-results span {
+    font-size: 12pt !important;
+  }
+  
+  /* Ensure proper contrast for printing */
+  .smart-start-results * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Remove gradient backgrounds that might not print well */
+  .smart-start-results [class*="bg-gradient"] {
+    background: #f8f9fa !important;
+  }
+}
